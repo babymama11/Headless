@@ -1,0 +1,23 @@
+-- Fake Headless (Visual Only)
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local function applyFakeHeadless(character)
+    local head = character:WaitForChild("Head", 10)
+
+    if head then
+        head.Transparency = 1
+
+        -- Hide the face
+        local face = head:FindFirstChildWhichIsA("Decal")
+        if face then
+            face.Transparency = 1
+        end
+    end
+end
+
+player.CharacterAdded:Connect(applyFakeHeadless)
+
+if player.Character then
+    applyFakeHeadless(player.Character)
+end
